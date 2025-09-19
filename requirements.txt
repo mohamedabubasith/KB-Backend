@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+sqlalchemy
+alembic
+pydantic
+python-multipart
+python-dotenv
+chromadb
+sentence-transformers
+tiktoken
+docling
+pillow
+bcrypt
+aiofiles
+asyncio

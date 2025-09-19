@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  knowledge-base:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./storage:/app/storage
+      - ./knowledge_base.db:/app/knowledge_base.db
+    environment:
+      - DATABASE_URL=sqlite:///./knowledge_base.db
+      - STORAGE_PATH=./storage
+      - PARSED_DOCS_PATH=./storage/parsed_docs
+      - UPLOADS_PATH=./storage/uploads
+      - CHROMA_PERSIST_DIR=./storage/chroma_db
+      - TRANSFORMER_MODEL_NAME=sentence-transformers/all-MiniLM-L6-v2
+    restart: unless-stopped
